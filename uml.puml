@@ -1,0 +1,49 @@
+@startuml
+
+abstract class Shape {
+  {abstract} +getSurfaceArea(): double
+  {abstract} +getVolume(): double
+}
+
+class Sphere {
+  -radius: double
+  +Sphere(radius: double)
+  +getSurfaceArea(): double
+  +getVolume(): double
+  +toString(): String
+}
+
+class Cylinder {
+  -radius: double
+  -height: double
+  +Cylinder(radius: double, height: double)
+  +getSurfaceArea(): double
+  +getVolume(): double
+  +toString(): String
+}
+
+class Cone {
+  -radius: double
+  -height: double
+  +Cone(radius: double, height: double)
+  +getSurfaceArea(): double
+  +getVolume(): double
+  +toString(): String
+}
+
+class ShapeArray {
+  {static} +main(args: String[]): void
+}
+
+' Relationships
+Shape <|-- Sphere
+Shape <|-- Cylinder
+Shape <|-- Cone
+
+' ShapeArray creates and uses these classes
+ShapeArray ..> Shape : "instantiates & iterates"
+ShapeArray ..> Sphere : "creates"
+ShapeArray ..> Cylinder : "creates"
+ShapeArray ..> Cone : "creates"
+
+@enduml
